@@ -97,14 +97,15 @@ def portada_png(fecha, cuentas, chart_path, n, t):
     x = 68 + dr.textlength(dia, font=fd) + 26
     dr.text((x, 96), MESES[f.month - 1], font=font("SemiBold", 46), fill=HUESO)
     dr.text((x, 152), DIAS[f.weekday()], font=font("Medium", 42), fill=SEC)
-    y = 1058 if len(cuentas) > 1 else 1162
-    for c in cuentas[:2]:
+    tres = len(cuentas) > 2  # 3 cuentas (5 dic 2026): filas más compactas para que quepan todas
+    y = 1052 if tres else (1058 if len(cuentas) > 1 else 1162)
+    for c in cuentas[:3]:
         dr.line((72, y, W - 72, y), fill=line, width=2)
-        dr.text((72, y + 22), c["nombre"], font=font("SemiBold", 34), fill=HUESO)
-        dr.text((72, y + 66), c["sub"], font=font("Medium", 26), fill=SEC)
-        fr = font("ExtraBold", 72); tx = r(c["r"])
-        dr.text((W - 72 - dr.textlength(tx, font=fr), y + 14), tx, font=fr, fill=POS if c["r"] >= 0 else NEG)
-        y += 104
+        dr.text((72, y + (14 if tres else 22)), c["nombre"], font=font("SemiBold", 30 if tres else 34), fill=HUESO)
+        dr.text((72, y + (50 if tres else 66)), c["sub"], font=font("Medium", 22 if tres else 26), fill=SEC)
+        fr = font("ExtraBold", 56 if tres else 72); tx = r(c["r"])
+        dr.text((W - 72 - dr.textlength(tx, font=fr), y + 10), tx, font=fr, fill=POS if c["r"] >= 0 else NEG)
+        y += 76 if tres else 104
     fp = font("Medium", 26); pag = f"{n}/{t}"
     dr.text((72, 1290), "@amoryprofit", font=fp, fill=SEC)
     dr.text((W - 72 - dr.textlength(pag, font=fp), 1290), pag, font=fp, fill=SEC)
