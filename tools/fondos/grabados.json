@@ -103,6 +103,28 @@
    "usado": [
     "2026-11-28"
    ]
+  },
+  {
+   "id": "melencolia_durer",
+   "imagen": "melencolia_durer.jpg",
+   "foco": [
+    0.7,
+    0.4
+   ],
+   "temas": [
+    "cansancio",
+    "sueño",
+    "agotamiento",
+    "bloqueo",
+    "pensar demasiado"
+   ],
+   "obra": "Melencolia I",
+   "autor": "Alberto Durero (1514)",
+   "fuente": "https://www.artic.edu/artworks/4091 (Art Institute of Chicago, image_id 110508d5-f22b-f004-7bed-16861fce767a)",
+   "licencia": "Dominio público (CC0, Art Institute of Chicago)",
+   "usado": [
+    "2026-12-19"
+   ]
   }
  ]
 }
